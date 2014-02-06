@@ -1,0 +1,8 @@
+== Plants ==
+
+Pitt JPW, Kriticos DJ and Dodd MB (2011) Limits to simulating the future spread of invasive species:  ''Buddleja davidii'' in New Zealand. ''Ecological Modelling'' 222:1880-1887.
+
+==Insects==
+Kriticos DJ, Leriche A, Bulman LS, Kimberley MO, Alcaraz S and Richardson B (2008) [http://www.fbrc.org.nz/pdfs/42143-FBRC_Surveillance_Efficiency_Final_Report.pdf Modelling the efficacy of different sampling strategies for estimating disease levels and detecting the spread of new pests]. Unpublished report, Scion, Rotorua, New Zealand. 37 pp.
+
+Pitt JPW, Worner SP and Suarez A (2009) [http://www.esajournals.org/doi/abs/10.1890/08-1777.1?cookieSet=1&journalCode=ecap Predicting Argentine ant spread over the heterogeneous landscape using a spatially-explicit stochastic model]. ''Ecological Applications'' 19: 1176-1186
