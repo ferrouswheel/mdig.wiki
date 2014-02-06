@@ -1,0 +1,19 @@
+== Classes ==
+
+=== XMLModel ===
+
+* get/set methods for user, description etc.
+
+== Running ==
+
+* Make sure PNG output works.
+* Make sure overwrite works, and is obeyed (i.e. don't overwrite things if they already exist such as what may happen with -a)
+
+== Analysis ==
+
+== Admin ==
+
+
+== Node ==
+
+== Gui/Webserver ==
