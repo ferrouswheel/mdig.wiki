@@ -1,0 +1,54 @@
+== Installation on Linux (the fast way) ==
+I tried to install on a Debian Jessy box, with no joy.
+Here's my recipe for Ubuntu 13.10, tested both on Desktop (lUbuntu) and Server flavors.
+
+=== Base OS install ==
+I decided to place MDiG on a dedicated server, so, first of all, download and install [http://www.ubuntu.com/download Ubuntu] (I used the latest version as of January 2014, i.e. 13.10)
+
+=== Post-installation tweaks ===
+Some utility software, normally not present by default, needs to be installed:
+ sudo apt-get install aptitude vim
+
+As from [http://qgis.org qgis.org] downloads page, I added to <tt>/etc/apt/spources.list</tt> the repositories for Quantum GIS for Ubuntu "Saucy Salamander".
+ deb http://qgis.org/debian saucy main
+ deb-src http://qgis.org/debian saucy main
+
+Remember to add [http://qgis.org qgis.org] gpg public key:
+ gpg --keyserver keyserver.ubuntu.com --recv 47765B75
+ gpg --export --armor 47765B75 | sudo apt-key add -
+
+Install grass-dev (so we have both [http://grass.osgeo.org GRASS GIS] and its source!) and Quantum GIS:
+ sudo aptitude install grass-dev grass-gui
+ sudo aptitude install qgis
+
+== Get MDiG ==
+The official repository is now on [http://github.com/ferrouswheel/mdig github]. 
+Create a local working copy following the instructions on [https://github.com/ferrouswheel/mdig/wiki#wiki-get-mdig this page].
+
+=== Compilation and Installation ===
+MDig needs to be compiled against some pieces of GRASS GIS source. Having installed <tt>grass-dev</tt> this step becomes really simple: actually, you don't need to compile GRASS!
+
+The GRASS GIS source installed by <tt>grass-dev</tt> lives in <tt>/usr/lib/grass64/include</tt> (headers only!). 
+
+==== Compile MDiG ====
+To properly "compile" the MDiG modules written in python you need some further libraries, not present in a standard Ubuntu install, or not installed when installing <tt>grass-dev</tt> or <tt>qgis</tt> (for this reason the list below is shorter than the [https://github.com/ferrouswheel/mdig/wiki/Installation-on-Linux#wiki-ubuntu original one].
+ sudo apt-get install gsl-bin libgsl0-dev imagemagick python-pip python-lxml python-simplejson
+
+As well, the python installation needs some further packages, in particular <tt>scipy</tt> and <tt>numpy</tt>, that should be installed via <tt>pip</tt>. In Ubuntu, <tt>numpy</tt> is already present, so we just need to install <tt>scipy</tt>. I'm not making a separate python vistual workspace. Run the install from inside MDiG source tree working copy!
+
+ cd ~/src/MDiG
+ pip install scipy
+ # Rest of python dependencies should be fine, ensure you are in mdig root dir
+ pip install -r requirements.txt
+
+Finally, compile MDiG GRASS-dependant modules.
+ cd grass-modules
+ sudo make MODULE_TOPDIR=/usr/lib/grass64
+ make install
+
+...and you're done.
+
+==== Test if everything runs ====
+Launch GRASS, from GRASS console issue:
+  cd ~/src/MDiG/mdig
+  ./mdig.py --help
