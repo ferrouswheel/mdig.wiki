@@ -1,0 +1,9 @@
+If you're reading this page you've probably just successfully installed the Windows version of GRASS and MDiG bundled together.
+
+Please note that the Windows version was made after the main Linux version, and it is also not the priority platform for further development (Ubuntu is the primary and best tested research platform for this work, both for MDiG and the underlying GRASS GIS).
+
+That being said, all [[Testing MDiG|unit tests]] pass and the software has been successfully used to develop, run, and analyse dispersal models.
+
+To learn more about using MDiG, please read the [[User Guide]].
+
+If you encounter any problems, please send a description of the issue to the [http://groups.google.com/group/mdig-user google group] or [https://bugs.launchpad.net/mdig register a bug].
