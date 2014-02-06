@@ -8,7 +8,7 @@ I decided to place MDiG on a dedicated server, so, first of all, download and in
 Some utility software, normally not present by default, needs to be installed:
  sudo apt-get install aptitude vim
 
-As from [http://qgis.org qgis.org] downloads page, I added to <tt>/etc/apt/spources.list</tt> the repositories for Quantum GIS for Ubuntu "Saucy Salamander".
+As from [http://qgis.org qgis.org] downloads page, I added to <tt>/etc/apt/sources.list</tt> the repositories for Quantum GIS for Ubuntu "Saucy Salamander".
  deb http://qgis.org/debian saucy main
  deb-src http://qgis.org/debian saucy main
 
