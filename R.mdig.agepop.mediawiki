@@ -1,0 +1,5 @@
+{{lowercase}}
+
+* Ages all populations by 1.
+* Treats cells with 0 in them as having no population.
+* Thus, after the module has run, there will be no populations/cells of age 1.
