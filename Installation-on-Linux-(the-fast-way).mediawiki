@@ -1,8 +1,7 @@
-== Installation on Linux (the fast way) ==
 I tried to install on a Debian Jessy box, with no joy.
 Here's my recipe for Ubuntu 13.10, tested both on Desktop (lUbuntu) and Server flavors.
 
-=== Base OS install ==
+== Base OS install ==
 I decided to place MDiG on a dedicated server, so, first of all, download and install [http://www.ubuntu.com/download Ubuntu] (I used the latest version as of January 2014, i.e. 13.10)
 
 === Post-installation tweaks ===
