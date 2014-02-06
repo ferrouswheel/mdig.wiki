@@ -1,0 +1,11 @@
+There are two types of lifestage transition file, but they are essentially handled in the same way.
+
+To add them to the model, you need to copy them to the ''mdig'' directory inside of the [[model mapset]]
+
+== Lifestage transition xml ==
+
+These 
+
+== CODA file ==
+
+CODA files are sampled output from a bayesian model (I think?).
