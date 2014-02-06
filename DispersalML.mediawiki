@@ -6,7 +6,7 @@ All the model elements must be contained in the root element named ''model''.
 
 == User ==
 
- &lt;user&gt;
+ <user>
    &lt;email&gt;joel@fruitionnz.com&lt;/email&gt;
  &lt;/user&gt;
 
