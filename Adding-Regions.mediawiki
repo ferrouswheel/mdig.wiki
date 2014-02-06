@@ -1,0 +1,6 @@
+To add a named region...
+
+Note: GRASS used to called regions "windows", which might explain the naming of where these files go.
+
+* If you have the region as a file you can place it in the ''windows'' subdirectory within the [[model mapset]].
+* If you wish to create the region manually: you merely need to enter the model mapset in GRASS and change the region with ''g.region''. Then you can run ''g.region save=region_name'' to create a region called region_name.
