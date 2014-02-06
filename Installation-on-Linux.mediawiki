@@ -1,3 +1,5 @@
+''Note'': a [[Installation on Linux (the fast way)| "fast install"]], based on <tt>grass-dev</tt> is possibile on Ubuntu 13.10, this avoids to download and compile GRASS.
+
 == Download sources ==
 
 Get the GRASS sources from [http://grass.itc.it/download/index.php here]. I recommend the 6.5.x series or later.
