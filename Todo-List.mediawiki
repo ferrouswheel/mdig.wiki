@@ -1,0 +1,161 @@
+== Framework Improvements ==
+
+=== Release ===
+
+* [[Creating MDiG distribution for Windows]]
+* package with
+** DistUtils http://docs.python.org/dist/dist.html - it seems to be able to compile c too.
+** setuptools http://peak.telecommunity.com/DevCenter/setuptools seems to be an extension to make distutils easier.
+* Documentation with http://sphinx.pocoo.org/index.html
+
+=== Model results packaging ===
+
+* Create python pickle for results, use .mdig extension.
+** Also contain model object and appropriate sub objects.
+** Make an XML parser that converts an initial definition to the .mdig format.
+** Store mapset name and map names.
+** Store analysis results.
+** Don't store actual maps, but provide "archive" function which zips .mdig pickle and relevant GRASS files into a mdig_package. Also provide function for archiving a DispersalInstance (with maps) into a mdig_instance and replicates (with maps) into a mdig_rep.
+
+=== General ===
+
+* pause/bail on setRegion fail
+* allow raw analysis commands in xml (involves refactoring DispersalModel.runCommandOnMaps into Instance/Replicate)
+* create separate mapsets for each instance.
+* check to remove mdig.survival before running survival module
+* Bugs on [https://bugs.launchpad.net/mdig launchpad]
+* fix localspread for population models
+* output - change population map color scheme to cyan->blue, potential cover from yellow to red.
+* Implement [[Unit tests]] using [http://docs.python.org/library/unittest.html unittest]
+** test model files
+* Make list of exit codes and implement
+* Check and allow timesteps different from a year
+* Update random seed changes in environment variable GRASS_RND_SEED
+
+* allow modules actions that are executed only at the beginning and end of simulation
+* do nothing switch for testing (don't run modules)
+* record date of last change for replicates (to check if envelopes are up to date, r.info can check date of maps)
+* separate name and command for analysis
+* allow analyses to be run from commands in a file (xml or txt?)
+* built in command to apply particular analysis to all completed simulations in model xml file or to the probability envelope.
+* set directory for output of analysis data: add dir to xml
+
+* specify output of xml when complete (can't remember what this means)
+* estimate remaining time, record time elapsed
+* create option for generating a pyramid raster file and using with modules. make controller deal with modules that don't handle a pyramid raster - alternatively use new raster formats API?
+* mapping between event names and GIS commands: separate schemas for mdig, events, and analysis. Event names needs to be interpreted into GIS commands by MDiG. Schemas should also define which parameters are optional for MDiG systems to implement.
+* Add location, mapset parameters to region - also allow location and mapset to be defined in <regions> to affect all regions. location can be a name, or specify a datum and projection information (which creates a location...)
+
+=== Web controller ===
+
+* Use inbuilt python webserver, that way it can run locally or on a server
+* stages of developing a model
+** module ordering
+** module configuration (fitting to data)
+** analysis config
+** replication management
+** saving data
+** email user once complete
+* details to configure via websystem: GRASS details, GIS database, R setup, multiple simulation servers (or run as a server)
+* graphing via matplotlib
+* http://www.maptiler.org/ to generate maps to view using google maps API.
+
+=== Desktop GUI ===
+
+* Use python bindings to wxwidgets
+* convert tk map viewer (-m option when running mdig) to wxwidgets
+** Example code
+
+<pre>
+# create a background image on a wxPython panel
+# and show a button on top of the image
+ 
+import wx
+ 
+class Panel1(wx.Panel):
+    """class Panel1 creates a panel with an image on it, inherits wx.Panel"""
+    def __init__(self, parent, id):
+        # create the panel
+        wx.Panel.__init__(self, parent, id)
+        try:
+            # pick an image file you have in the working folder
+            # you can load .jpg  .png  .bmp  or .gif files
+            image_file = 'roses.jpg'
+            bmp1 = wx.Image(image_file, wx.BITMAP_TYPE_ANY).ConvertToBitmap()
+            # image's upper left corner anchors at panel coordinates (0, 0)
+            self.bitmap1 = wx.StaticBitmap(self, -1, bmp1, (0, 0))
+            # show some image details
+            str1 = "%s  %dx%d" % (image_file, bmp1.GetWidth(), bmp1.GetHeight()) 
+            parent.SetTitle(str1)
+        except IOError:
+            print "Image file %s not found" % imageFile
+            raise SystemExit
+        
+        # button goes on the image --> self.bitmap1 is the parent
+        self.button1 = wx.Button(self.bitmap1, id=-1, label='Button1', pos=(8, 8))
+
+app = wx.PySimpleApp()
+# create a window/frame, no parent, -1 is default ID
+# change the size of the frame to fit the backgound images
+frame1 = wx.Frame(None, -1, "An image on a panel", size=(350, 400))
+# create the class instance
+panel1 = Panel1(frame1, -1)
+frame1.Show(True)
+app.MainLoop()
+</pre>
+* ability to configure web server
+* allow easy viewing of sequential maps
+** creation of new simulations
+** graphing via R
+
+=== More explicit support for population models ===
+
+* Waiting for Steve's suggestions.
+
+== Module Improvements ==
+
+=== Kernel ===
+
+* kernel distributions to implement: tent, tophat, gamma-binomial Tufto et al. 2005
+* mechanistic spread e.g. ballistic models of Buller (fungi spores) vs. dispersal fitted to measured kernels (fitted to data).
+
+=== Survival ===
+
+* change survival module to use equation for population dependence of survival: P(survival)=1-\frac{1-s}{N^x}
+* Gardner04 has a method for  creating fractal landscapes that could be good as a null model generator.
+
+=== Growth ===
+
+* allow excess population in a cell (arrising from dispersal) to be kept or discarded.
+* alter to ignore 0 population sites for r.null
+
+=== Local ===
+
+* Allow neighbourhood greater than 2, bitmask needs to be a string rather than an integer.
+
+== Analysis ==
+ 
+* v.sample.buffer looks at raster cells with a given buffer of vector points - might be useful because aa occurence data is rounded to nearest 100m, so use 100m buffer.
+* r.distance can be used to find distance to the nearest occurrence point
+
+=== r.mdig.ros ===
+
+* support region/windows with different north-south and east-west resolution
+* alter to ignore 0 population sites for r.null
+* Output vector of boundaries
+* Allow selection of direction to calculate spread
+
+=== r.mdig.stats ===
+
+* calculate distance stats using resolution. currently only uses raster cell distance.
+
+== Lifestages ==
+
+* prevent a lifestage from running twice on an area (separate maps), but allow it to be recruited into the next stage and disperse in that next stage (combine lifestage map and temp map first).
+
+== Output ==
+
+* 3d map with transparent standard deviation layers
+* mean of maps and s.d., save sums and sum of squares with replications.
+* allow movies to be exported
+* volumes in cellular automata http://bambi.otago.ac.nz/hamish/grass/r.game_of_life
