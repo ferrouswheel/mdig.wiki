@@ -6,15 +6,15 @@ All the model elements must be contained in the root element named ''model''.
 
 == User ==
 
- &lt;user&gt;
-   &lt;email&gt;joel@fruitionnz.com&lt;/email&gt;
- &lt;/user&gt;
+ <user>
+   <email>joel@fruitionnz.com</email>
+ </user>
 
 This section allows an email to be specified which the system should attempt to email once the simulation is finished. This primarily for the potential case of MDiG used via a web-based interface,  allowing jobs to be submitted with MDiG emailing the user on completion of the simulation with a URL to the results (requesting a login with necessary).<br />
 
 == Name ==
 
- &lt;name&gt; lhumile &lt;/name&gt;
+  <name>lhumile</name>
 
 A simple alphanumeric name for use in filenames, and for referring to the species.<br />
 
