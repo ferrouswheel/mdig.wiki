@@ -37,7 +37,8 @@ As well, the python installation needs some further packages, in particular <tt>
 
  cd ~/src/MDiG
  pip install scipy
- # Rest of python dependencies should be fine, ensure you are in mdig root dir
+ # Rest of python dependencies should be fine,
+ # ensure you are in mdig root dir
  pip install -r requirements.txt
 
 Finally, compile MDiG GRASS-dependant modules.
