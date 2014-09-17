@@ -1,4 +1,4 @@
-''Note'': a [[Installation on Linux (the fast way)| "fast install"]], based on <tt>grass-dev</tt> is possibile on Ubuntu 13.10, this avoids to download and compile GRASS.
+''Note'': a [[Installation on Linux (the fast way)| "fast install"]], based on <tt>grass-dev</tt> is possibile on Ubuntu 13.10 and above, this avoids to download and compile GRASS.
 
 == Download sources ==
 
