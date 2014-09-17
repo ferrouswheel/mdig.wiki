@@ -1,10 +1,10 @@
-== Usage ==
+## Usage
 If invoked without options, MDiG will print out its help page, as any GRASS command:
-    
+
     GRASS 6.4.3 (MDiG):~/mdig > ./mdig.py
     Unknown action 'None'
     MDiG 0.3.2 - "Digger"
-    Usage: mdig.py <action> [options] [model_name|model.xml]
+    Usage: mdig.py <action> [options] [model_name|model.xml]`
     
     === Actions ===
     add        - Add a model to the repository based on an xml definition.
@@ -32,25 +32,49 @@ If invoked without options, MDiG will print out its help page, as any GRASS comm
 
 Note, depending on how current this documentation is and which version of MDiG you are using, this list of actions could be different to what you see when you ask MDiG for help. For more information about each action, see the [List of MDiG Actions](https://github.com/ferrouswheel/mdig/wiki/List-of-MDiG-Actions).
 
-== Setting up and running a model ==
-To create and run a model there are several steps:
-First create the DispersalML file.
-Run the MDiG add action specifying the filename of your model:
-$ mdig.py add my_dispersal_model.xml
-This will parse the model file, and ensure it doesn't have any obvious errors, and then add it to the MDiG Repository. The result of the add action is that it creates a new mapset in your current GRASS location with the same name as the model. Thus, when you add the model, you should be in the same location as all the other data that the model references. Maps from other mapsets may be referred to in the model DispersalML file by using the map_name@mapset_name syntax. For more detail see Creating a new location.
-Run MDiG, referencing the model by it's name (not the filename, as was used in the add action):
-$ mdig.py run my_dispersal_model_name
-Go have a cup of coffee or a nap while you wait for the model to run (depending on the size of the region, resolution and number of replicates).
-After you have run the simulation, you probably want to analyse the results. Here are some examples of useful analysis commands.
-Configuration
-A configuration file is created at .mdig/mdig.conf by default if it doesn't exist. MDiG will create the .mdig directory if it doesn't already exist.
-MDiG uses ConfigObj for config file management, and so follows the format specified here. The specific options and their default values are discussed at mdig.conf.
-Modules
-Dispersal models are composed of a series of modules which temporally advance the population distribution map in some way. There are modules that come with MDiG but modules can also be composed from GRASS GIS commands.
-Management
-This section covers simulating management strategies in MDiG. These are additional instances of the dispersal model which are altered according to a set of treatments. These treatments can be global or restricted to a certain region. Treatments impact the spread of population distribution either by adding an additional event to a lifestage, or by modifying a variable that has previously been specified in the event loop.
-Model format
-Create a <management> tag between <lifestages> and before <instances> or the closing tag </model>. The rough layout is:
+## Setting up and running a model
+
+To create and run a model you must:
+
+1. Define your model creating a file in DispersalML
+2. Add the model definition you've created to the model repository
+3. Run MDiG, referencing the model by its name
+
+### Create a model definition file
+
+To create a model definition file, see [DispersalML](https://github.com/ferrouswheel/mdig/wiki/DispersalML)
+
+### Add the model definition file to the MDiG repository
+
+Use the `add` action, specifying the _filename_ of your model definition file:
+
+    $ mdig.py add my_dispersal_model.xml
+
+This will parse the model definition file, ensure it doesn't have any obvious errors, and add it to the MDiG Repository. As a result, a new mapset will be created in your current GRASS location, with the same name as the model. Thus, when you add a model, you should be in the same location as all the other data that the model references. Maps from other mapsets may be referred to in the model definition file by using the standard GRASS `map_name@mapset_name` syntax. For more detail see [Creating a new location](https://github.com/ferrouswheel/mdig/wiki/Creating-a-new-location).
+
+### Run MDiG
+Invoke MDiG with the `run` action, referencing the model by its _name_ (not the filename of the model definition file, as was used in the `add` action):
+
+    $ mdig.py run my_dispersal_model_name
+
+Go have a cup of coffee or a nap while you wait for the model to run (runtime depends on the size of the region, on the region resolution and on number of replicates).
+
+After you have run the simulation, you probably want to analyse the results. There are some [examples](https://github.com/ferrouswheel/mdig/wiki/Example-Analyses) of useful analysis commands.
+
+## MDiG Configuration
+A configuration file (that is _not_ a model definition file!) is created at `.mdig/mdig.conf`, in the curerent directory, by default if it doesn't exist. MDiG will create the .mdig directory if it doesn't already exist.
+
+MDiG uses `ConfigObj` for configuration file management, and so follows the format specified [here](http://www.voidspace.org.uk/python/configobj.html#the-config-file-format). The specific options available in the `mdig.conf` file are discussed [here](mdig.conf).
+
+## Modules
+Dispersal models are composed of a series of _modules_ which temporally advance the population distribution map in some way. There are modules that come with MDiG but modules can also be composed from stabdard GRASS GIS commands.
+
+## Management
+In MDiG it is possible also to simulatine management strategies. There are in fact additional instances of the dispersal model which are altered according to a set of treatments. These treatments can be global or restricted to a certain region. Treatments impact the spread of population distribution either by adding an additional event to a lifestage, or by modifying a variable that has previously been specified in the event loop.
+
+## Model format
+Create a section tagged `<management>` between `<lifestages>` section and before `<instances>` section or before the closing `</model>` tag . The rough layout is:
+```
 <management>
   <strategy name="outliers_mw" region="mdig_region_id">
     <description>Control outliers in Manuwatu</description>
@@ -63,6 +87,8 @@ Create a <management> tag between <lifestages> and before <instances> or the clo
   </strategy>
   <strategy>...</strategy>
 </management>
+```
+
 Each <strategy> element is a separate management strategy to try. All dispersal instances will be run without management first, and then with all defined strategies. You can think of management strategies as another variable from which dispersal instance permutations are created (indeed, this is the way it's implemented in the code). As a result of this, it's worth realising that adding various strategies is going to create a potentially large number of dispersal instances if you are also doing sensitivity analysis of variables. The author suggests you do sensitivity analysis as a separate model, and then run management strategies with the mean expected value for variables.
 Note that region="mdig_region_id" refers to the region id specified earlier in the model (see User Guide#Region), it doesn't specify the region where the ManagementStrategy is applied (for that aspect see User Guide#Treatment Area).
 Treatments
@@ -149,5 +175,3 @@ Decrease persistence
 Decrease establishment (this will require distinguishing new from existing populations, or juvenile from adult populations... i.e. some way of distinguishing from the simulation of persistence).
 Decrease/prevent local spread
 Decrease/prevent long distance dispersal
-
-
