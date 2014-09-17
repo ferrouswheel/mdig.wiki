@@ -1,4 +1,4 @@
- == Usage ==
+== Usage ==
 If invoked without options, MDiG will print out its help page, as any GRASS command:
     
     GRASS 6.4.3 (MDiG):~/mdig > ./mdig.py
@@ -30,4 +30,4 @@ If invoked without options, MDiG will print out its help page, as any GRASS comm
     model.xml is the file containing the simulation details.
     
 
-Note, depending on how current this documentation is and which version of MDiG you are using, this list of actions could be different to what you see when you ask MDiG for help. For more information about each action, see the List of MDiG Actions.
+Note, depending on how current this documentation is and which version of MDiG you are using, this list of actions could be different to what you see when you ask MDiG for help. For more information about each action, see the [List of MDiG Actions](https://github.com/ferrouswheel/mdig/wiki/List-of-MDiG-Actions).
