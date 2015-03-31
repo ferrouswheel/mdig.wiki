@@ -33,7 +33,8 @@ The GRASS GIS source installed by <tt>grass-dev</tt> lives in <tt>/usr/lib/grass
 To properly "compile" the MDiG modules written in python you need some further libraries, not present in a standard Ubuntu install, or not installed when installing <tt>grass-dev</tt> or <tt>qgis</tt> (for this reason the list below is shorter than the [https://github.com/ferrouswheel/mdig/wiki/Installation-on-Linux#wiki-ubuntu original one].
  sudo apt-get install gsl-bin libgsl0-dev imagemagick python-pip python-lxml python-simplejson
 
-As well, the python installation needs some further packages, in particular <tt>scipy</tt> and <tt>numpy</tt>, that should be installed via <tt>pip</tt>. In Ubuntu, <tt>numpy</tt> is already present, so we just need to install <tt>scipy</tt>. I'm not making a separate python virtual workspace. Run the install from inside MDiG source tree working copy!
+As well, the python installation needs some further packages, in particular <tt>scipy</tt>, <tt>numpy</tt>, <tt>python-lxml</tt> that should be installed via <tt>aptitude</tt>.
+Alternatively, you can use <tt>pip</tt>:
 
  cd ~/src/MDiG
  pip install scipy
