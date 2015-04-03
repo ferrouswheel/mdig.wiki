@@ -59,16 +59,14 @@ Map types are nodes of the XML tree that can have the following values:<br />
 
 == Period ==
 
-<pre>
- &lt;period&gt;
-     &lt;startTime&gt; 1990 &lt;/startTime&gt;
-     &lt;endTime&gt; 2006 &lt;/endTime&gt;
-     &lt;step&gt; 1 &lt;/step&gt;
-     &lt;timeUnit&gt; Year &lt;/timeUnit&gt;''
-     &lt;numberOfTimeIntervals&gt; 365 &lt;/numberOfTimeIntervals&gt;''
-     &lt;numberOfTimeIntervalUnit&gt; Day &lt;/numberOfTimeIntervalUnit&gt;''
- &lt;/period&gt;
-</pre>
+ <period>
+     <startTime> 1990 </startTime>
+     <endTime> 2006 </endTime>
+     <step> 1 <step>
+     <timeUnit> Year </timeUnit>
+     <numberOfTimeIntervals> 365 </numberOfTimeIntervals>
+     <timeIntervalUnit> Day </numberOfTimeIntervalUnit>
+ </period>
 
 Indicates the start and end time of the simulation. Optionally, it also specifies, the length of each discrete time step (<span>'''&lt;step&gt;'''</span>). The units of time that simulation is dealing with (&lt;<span>'''timeUnit&gt;'''</span>). How the <span>'''timeUnit'''</span> should be divided for timing of lifestages.<br /><br />The total range for phenology events to occur in is [1 .. (<span>'''&lt;numberOfTimeIntervals&gt;'''</span> * <span>'''&lt;step&gt;'''</span>)]<br /><br />The default values for <span>'''&lt;step&gt;'''</span>, <span>'''&lt;timeUnit&gt;'''</span>, <span>'''&lt;numberOfTimeIntervals&gt;'''</span> and <span>'''&lt;timeIntervalUnit&gt;'''</span> are shown.<br />
 
