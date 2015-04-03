@@ -25,14 +25,13 @@ A simple alphanumeric name for use in filenames, and for referring to the specie
 Verbose description of the model and/or organism. Primarily for users to explain their model when they pass it on to other researchers or archive it.
 
 == Random ==
+  
+  <random>
+     <initialSeed> 1 </initialSeed>
+     <replicates> 1 </replicates>
+     <offset> 0 </offset>
+ </random>
 
-<pre>
- &lt;random&gt;
-     &lt;initialSeed&gt; 1 &lt;/initialSeed&gt;
-     &lt;replicates&gt; 1 &lt;/replicates&gt;
-     &lt;offset&gt;0&lt;/offset&gt;
- &lt;/random&gt;
-</pre>
 
 Sets up the random number generator and number of simulation replicates, <span>'''initialSeed'''</span> indicates the seed to be used for the first replicate. <span>'''replicates'''</span> is the number of times to repeat each permutation of parameters. <span>'''offset'''</span> indicates the state of the random number generator when MDiG last finished running simulations on the model (in the case that not all simulations were finished last time MDiG was run using this model definition file, allowing it to resume where it left off).<br />
 
