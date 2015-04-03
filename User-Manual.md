@@ -4,11 +4,11 @@ If invoked without options, MDiG will print out its help page, as any GRASS comm
     GRASS 6.4.3 (MDiG):~/mdig > ./mdig.py
     Unknown action 'None'
     MDiG 0.3.2 - "Digger"
-    Usage: mdig.py <action> [options] [model_name|model.xml]`
+    Usage: mdig.py <action> [options] [model_name|model.xml]
     
     === Actions ===
     add        - Add a model to the repository based on an xml definition.
-    admin      - Perform miscellaneous administative tasks
+    admin      - Perform miscellaneous administrative tasks
     analysis   - Perform analysis on a model and create occupancy envelopes
     export     - Export images and movies of simulation.
     info       - Display information about a model in the MDiG repository.
