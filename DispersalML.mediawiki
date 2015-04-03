@@ -20,9 +20,9 @@ A simple alphanumeric name for use in filenames, and for referring to the specie
 
 == Description ==
 
- &lt;description&gt; Argentine Ant &lt;/description&gt;
+ <description>Argentine Ant</description>
 
-Further description of the model and/or organism. Primarily for users to explain their model when they pass it on to other researchers or archive it.<br />
+Verbose description of the model and/or organism. Primarily for users to explain their model when they pass it on to other researchers or archive it.
 
 == Random ==
 
