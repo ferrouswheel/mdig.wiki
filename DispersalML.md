@@ -103,4 +103,14 @@ Population-based simulations with different lifestages can apply a matrix-based 
 
 #### The `lifestage` sub-element
 
-Each lifestage is specified by `<lifestage name="all" populationBased="false">`. The <span>''name''</span> is for referral in maps, <span>''populationBased''</span> indicates whether this lifestage is based on presence and absences or population density. Each lifestage has the following sub-elements:<br />
+Each lifestage is specified by  a `<lifestage>` element.
+A `lifestage` must have a `name`, to be referred in maps, and it must be specified whether that lifestage depends or not by population density.
+
+A basic definition for a lifestage can be:
+
+    <lifestage name="all" populationBased="false">
+
+that is, no lifestage (in the biological meaning of the term) at all.
+The `populationBased` parameter indicates whether a lifestage is based on presence and absences (`populationBased="false"`), or on population density (`populationBased="true"`).
+
+A  lifestage has the following sub-elements:
