@@ -151,4 +151,12 @@ The `phenology` tag indicates when a lifestage occurs. This tag cointains a `reg
 
 Each `<event>` elements define a spread or population dynamics process.
 
-The `name` parameter of an `<event>` indicates the GRASS command that carries out the process. Depending on the  specific GRASS command, what then follows are a number of `<param>` elements which are command line arguments to `name` GRASS command. Each `<param>` can have a `<value>` element, or a `<variable'''</span> element which has indicates a number of <span>'''value'''</span>s to simulate over. Every permutation of these values (mixed with all other variables) is an "instance", and each "instance" is run for the number of replicates defined above in the <span>'''random'''</span> tag.<br /><br />Conditional tags can also be added for population vs presence-absence models (<span>'''ifNotPopulationBased'''</span>). But one would better off using separate files at this stage...<br /><br />Another option for events, is the <span>'''flag'''</span> tag which are parameters to the commands that don't expect arguments.<br /><br />Additionally, these event commands also receive an input= option and an output= option that process the map specified by input and return a map with the name specified by output.<br /><br />For example, the above event corresponds to the two commands:<br /><br />r.dispersal.neighbour input=a output=b shape=186 radius=3000 -b<br />r.dispersal.neighbour input=a output=b shape=186 radius=2000 -b<br />
+The `name` parameter of an `<event>` indicates the GRASS command that carries out the process. Depending on the  specific GRASS command, what then follows are a number of `<param>` elements which are command line arguments to `name` GRASS command. Each `<param>` can have a `<value>` element, or a `<variable>` element which indicates a number of `value`s to simulate over. Every permutation of these values (mixed with all other variables) is an "instance", and each "instance" is run for the number of replicates defined above in the `random` tag.
+
+Conditional tags can also be added for population vs. presence-absence models (`<ifNotPopulationBased>`). But one would better off using separate files at this stage...
+
+Another option for events is the `flag` tag which contains  parameters to  commands that don't expect arguments.
+
+Additionally, `event` commands can also receive an `input=` and an `output=` option that process the map specified by `input` and return a map with the name specified by `output`.
+
+For example, the above event corresponds to the two commands:<br /><br />r.dispersal.neighbour input=a output=b shape=186 radius=3000 -b<br />r.dispersal.neighbour input=a output=b shape=186 radius=2000 -b<br />
