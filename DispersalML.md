@@ -126,29 +126,29 @@ This tag can refer to a GRASS GIS map, via a `map` type, or can contain an expli
       <s x="2672400" y="6474500"/>
     </sites>
 
-Coordinates are read in as GRASS vector points, and then converted to a raster. An  optional parameter to the `s` tag is `count`, useful to indicate number of individual present at that point when the lifestage is population based.
+Coordinates are read in as GRASS vector points, and then converted to a raster. An  optional parameter to the `s` tag is `count`, useful to indicate number of individuals present at that point when the lifestage is population based.
 
-==== &lt;phenology&gt; ====
+##### `<phenology>`
 
-Indicates when the lifestage occurs. Needs a region ID in the <span>''region''</span> parameter. It expects a map type as a sub element. The values of which indicate when in the range [1 .. <span>'''&lt;step&gt;*&lt;numberOfIntervals&gt;'''</span> ] the lifestage should occur.<br />
+The `phenology` tag indicates when a lifestage occurs. This tag cointains a `region` parameter that must refer to an existing region `id`. A mandatory sub-element is a `map` type,  the values of which indicate when in the range `[1 .. <step> * <numberOfIntervals> ]` the lifestage should occur.
 
-==== A number of &lt;event&gt; elements ====
+##### a number of `<event>` elements
 
-<pre>
- &lt;event name="r.dispersal.neighbour"&gt;
- 	&lt;param name="shape"&gt;
- 		&lt;value&gt;186&lt;/value&gt;
- 	&lt;/param&gt;
- 	&lt;param name="radius"&gt;
- 		&lt;variable id="var1"&gt;
-			&lt;value&gt;3000&lt;/value&gt;
-			&lt;value&gt;2000&lt;/value&gt;
-		&lt;/variable&gt;<br />
- 	&lt;/param&gt;
- 	&lt;ifNotPopulationBased&gt;
- 		&lt;flag name="b"/&gt;
- 	&lt;/ifNotPopulationBased&gt;
- &lt;/event&gt;
-</pre>
+    <event name="r.dispersal.neighbour">
+      <param name="shape">
+        <value> 186 </value>
+      </param>
+      <param name="radius>
+        <variable id="var1">
+          <value> 3000 </value>
+          <value> 2000 </value>
+        </variable>
+      </param>
+      <ifNotPopulationBased>
+        <flag name="b"/>
+      </ifNotPopulationBased>
+    </event>
 
-Each of these <span>'''&lt;event&gt;'''</span> elements define a spread or population process. The <span>''name''</span> parameter indicates the GRASS command that carries out the process. What then follows are a number of <span>'''param'''</span> elements which are command line arguments to <span>''name''</span>. Each <span>'''param'''</span> can have a <span>'''value'''</span> element, or a <span>'''variable'''</span> element which has indicates a number of <span>'''value'''</span>s to simulate over. Every permutation of these values (mixed with all other variables) is an "instance", and each "instance" is run for the number of replicates defined above in the <span>'''random'''</span> tag.<br /><br />Conditional tags can also be added for population vs presence-absence models (<span>'''ifNotPopulationBased'''</span>). But one would better off using separate files at this stage...<br /><br />Another option for events, is the <span>'''flag'''</span> tag which are parameters to the commands that don't expect arguments.<br /><br />Additionally, these event commands also receive an input= option and an output= option that process the map specified by input and return a map with the name specified by output.<br /><br />For example, the above event corresponds to the two commands:<br /><br />r.dispersal.neighbour input=a output=b shape=186 radius=3000 -b<br />r.dispersal.neighbour input=a output=b shape=186 radius=2000 -b<br />
+Each `<event>` elements define a spread or population dynamics process.
+
+The `name` parameter of an `<event>` indicates the GRASS command that carries out the process. Depending on the  specific GRASS command, what then follows are a number of `<param>` elements which are command line arguments to `name` GRASS command. Each `<param>` can have a `<value>` element, or a `<variable'''</span> element which has indicates a number of <span>'''value'''</span>s to simulate over. Every permutation of these values (mixed with all other variables) is an "instance", and each "instance" is run for the number of replicates defined above in the <span>'''random'''</span> tag.<br /><br />Conditional tags can also be added for population vs presence-absence models (<span>'''ifNotPopulationBased'''</span>). But one would better off using separate files at this stage...<br /><br />Another option for events, is the <span>'''flag'''</span> tag which are parameters to the commands that don't expect arguments.<br /><br />Additionally, these event commands also receive an input= option and an output= option that process the map specified by input and return a map with the name specified by output.<br /><br />For example, the above event corresponds to the two commands:<br /><br />r.dispersal.neighbour input=a output=b shape=186 radius=3000 -b<br />r.dispersal.neighbour input=a output=b shape=186 radius=2000 -b<br />
