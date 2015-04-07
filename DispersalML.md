@@ -25,6 +25,12 @@ Verbose description of the model and/or organism. Primarily intended for users t
     </random>
 Sets up the random number generator and number of simulation replicates, `<initialSeed>` indicates the seed to be used for the first replicate. `<replicates>` is the number of times to repeat each permutation of parameters. The `<offset>`parameter indicates the state of the random number generator when MDiG last finished running simulations on the model (in the case that not all simulations were finished last time MDiG was run using this model definition file, allowing it to resume where it left off).
 
+
+### GRASS GIS location
+The GRASS location containing all base data must be defined like this:
+
+    <GISLocation>mylocation</GISLocation>
+
 ### Regions
 Indicates a list of regions to carry out simulations on. Each region entry must be inside the `<region> ... </region>` element, and has the following format:
 
