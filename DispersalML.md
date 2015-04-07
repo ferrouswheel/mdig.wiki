@@ -81,9 +81,28 @@ The default values for `<step>`, `<timeUnit>`, `<numberOfTimeIntervals>` and `<t
       </png>
     </output>
 
-The `outout` element indicates what direct output (e.g. the population distribution maps) of the simulation/model should be saved and when. The `<raster>` sub-element allows to permanently save raster maps that are generated  at given `interval`s and for selected `lifestage`s. Such maps are then referenced in the completed instances of the simulation (e.g. for later access in analysis). In detail, the `<interval>`sub-element indicates how many maps should be *skipped* (`1` indicates none). Note that if the time step for the simulation is greater than 1 then the interval is *NOT* the difference between successive time values, but the number of steps. 
+The `output` element indicates what direct output (e.g. the population distribution maps) of the simulation/model should be saved and when. The `<raster>` sub-element allows to permanently save raster maps that are generated  at given `interval`s and for selected `lifestage`s. Such maps are then referenced in the completed instances of the simulation (e.g. for later access in analysis). In detail, the `<interval>`sub-element indicates how many maps should be *skipped* (`1` indicates none). Note that if the time step for the simulation is greater than 1 then the interval is *NOT* the difference between successive time values, but the number of steps. 
 
 The `<lifestage>`sub-element refers tp the `id` of the lifestage to save the distribution of.
 
 The `<png>` sub-element allows for bitmap graphics to be output while the simulation is being performed. This has the same format as `<raster>` above, but the PNG image can can also be overlaid with a grid (`<showGrid>`), with resolution `<size>` (in map units of course), and the simulation time can be displayed (`<showTime>`).
 
+### Lifestages
+
+The `<lifestages> ... </lifestages>` section contains the definition of all the lifestages used by the model, you need at lest one `<lifestage>` element for the simulation to work. The `lifestages` module can cointain `lifestage` and `transition` sub-elements.
+
+#### The `transition` sub-element
+
+Population-based simulations with different lifestages can apply a matrix-based population model using this feature.  The [[transition files]] specified within the transition tags contain all of the detail pertaining to the transition matrix, including implementing stochasticity and using different matrices across the landscape.
+
+<pre>
+     &lt;transition&gt;
+         &lt;popMod file="stochasticMatrix_A.xml"/&gt;
+         &lt;popMod file="stochasticMatrix_B.xml"/&gt;
+         &lt;popMod file="stochasticMatrix_C.xml"/&gt;
+     &lt;/transition&gt;
+</pre>
+
+=== Lifestage ===
+
+Each lifestage is specified by &lt;lifestage name="all" populationBased="false"&gt;. The <span>''name''</span> is for referral in maps, <span>''populationBased''</span> indicates whether this lifestage is based on presence and absences or population density. Each lifestage has the following sub-elements:<br />
