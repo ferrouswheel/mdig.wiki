@@ -49,3 +49,20 @@ Map types are nodes of the XML tree that can have the following values:
 * A `<map>` sub element is the name of a map in the current location using with optional mapset (using `@` GRASS format). Example: `nz_dem@simulation` refers to the `nz_dem` map in the `simulation` mapset.
 * A `<value>` sub element indicates a constant value across the current region.
 * A `<mapcalc>` sub element specifies a Map Algebra expression. This can have an optional attribute `refresh`, which means the map should be regenerated everytime it is accessed. This is in the case of random elements or dependencies on changing maps. The format of the expression is the same format that the GRASS command `r.mapcalc` accepts.
+
+### The `period` element
+
+    <period>
+      <startTime> 1990 </startTime>
+      <endTime> 2006 </endTime>
+      <step> 1 <step>
+      <timeUnit> Year </timeUnit>
+      <numberOfTimeIntervals> 365 </numberOfTimeIntervals>
+      <timeIntervalUnit> Day </timeIntervalUnit>
+    </period>
+
+The `period` element (and its sub-elements)  handle the simulation time frame. Here you must indicate the start and end time of the simulation. Optionally, ine can also specify the length of each discrete time step (`<step>`) and the unit of time that simulation is dealing with (`<timeUnit>`). It is also possibile to indicate how the `<timeUnit>` should be divided, e.g. for timing of lifestages.
+
+The total range for phenology events to occur in is `[1 .. (<numberOfTimeIntervals> * <step>)]`.
+
+The default values for `<step>`, `<timeUnit>`, `<numberOfTimeIntervals>` and `<timeIntervalUnit>` are shown in the example above.
