@@ -128,6 +128,12 @@ This tag can refer to a GRASS GIS map, via a `map` type, or can contain an expli
 
 Coordinates are read in as GRASS vector points, and then converted to a raster. An  optional parameter to the `s` tag is `count`, useful to indicate number of individuals present at that point when the lifestage is population based.
 
+A convenient way to define an initial distribution can be using a GRASS raster prepared in advance. Raster values are simply the number of individuals per raster cell. You can then have an `<initialDistribution>` block lihe this:
+
+    <initialDistribution region="myregion">
+      <map>intDistr_rast</map>
+    </initialDistribution>
+
 ##### `<phenology>`
 
 The `phenology` tag indicates when a lifestage occurs. This tag cointains a `region` parameter that must refer to an existing region `id`. A mandatory sub-element is a `map` type,  the values of which indicate when in the range `[1 .. <step> * <numberOfIntervals> ]` the lifestage should occur.
