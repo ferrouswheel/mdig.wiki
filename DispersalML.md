@@ -42,3 +42,10 @@ The `<id>` tag of a `<region>` stanza is used for completed simulations to refer
 
 Available sub-elements offer the possibility to redefine region resolution and extents, as well as to choose a default background map. In detail, `<resolution>` indicates the raster resolution for simulation, as in `g.region res=150`. The `<extents>` parameter indicates the boundaries of the simulation region. A background map can be indicated with the `<background>` tag, specifiyng what should be displayed first when updating the map display. This is a "map" type object.
 
+#### A brief diversion into what a "map""  type is
+
+Map types are nodes of the XML tree that can have the following values:
+
+* A `<map>` sub element is the name of a map in the current location using with optional mapset (using `@` GRASS format). Example: `nz_dem@simulation` refers to the `nz_dem` map in the `simulation` mapset.
+* A `<value>` sub element indicates a constant value across the current region.
+* A `<mapcalc>` sub element specifies a Map Algebra expression. This can have an optional attribute `refresh`, which means the map should be regenerated everytime it is accessed. This is in the case of random elements or dependencies on changing maps. The format of the expression is the same format that the GRASS command `r.mapcalc` accepts.
