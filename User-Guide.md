@@ -55,7 +55,9 @@ To create and run a model there are several steps:
 
   This will parse the model file, and ensure it doesn't have any obvious errors, and then add it to the [[MDiG Repository]]. The result of the `add` action is that it creates a new mapset in your current GRASS location with the same name as the model. Thus, when you add the model, you should be in the same [[location]] as all the other data that the model references. Maps from other mapsets may be referred to in the model DispersalML file by using the standard GRASS `map_name@mapset_name` syntax. For more detail see [[Creating a new location]].
 * Run MDiG, referencing the model by its name (not the filename, as was used in the `add` action):
-    $ mdig.py run my_dispersal_model_name
+
+    `$ mdig.py run my_dispersal_model_name`
+
 * Go have a cup of coffee or a nap while you wait for the model to run (depending on the size of the region, resolution and number of replicates).
 
 After you have run the simulation, you probably want to analyse the results. Here are some [[Example Analyses|examples of useful analysis commands]].
