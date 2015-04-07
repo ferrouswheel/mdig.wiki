@@ -138,7 +138,7 @@ The `phenology` tag indicates when a lifestage occurs. This tag cointains a `reg
       <param name="shape">
         <value> 186 </value>
       </param>
-      <param name="radius>
+      <param name="radius">
         <variable id="var1">
           <value> 3000 </value>
           <value> 2000 </value>
@@ -159,7 +159,7 @@ Another option for events is the `flag` tag which contains  parameters to  comma
 
 Additionally, `event` commands can also receive an `input=` and an `output=` option that process the map specified by `input` and return a map with the name specified by `output`.
 
-For example, the `event` stanza above corresponds to these two GRASS commands:
+For example, the `event` stanza above corresponds to these two GRASS commands (two because of the `radius` parameter that has two values):
 
     r.dispersal.neighbour input=a output=b shape=186 radius=3000 -b
     r.dispersal.neighbour input=a output=b shape=186 radius=2000 -b
