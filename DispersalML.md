@@ -26,7 +26,8 @@ Verbose description of the model and/or organism. Primarily intended for users t
 Sets up the random number generator and number of simulation replicates, `<initialSeed>` indicates the seed to be used for the first replicate. `<replicates>` is the number of times to repeat each permutation of parameters. The `<offset>`parameter indicates the state of the random number generator when MDiG last finished running simulations on the model (in the case that not all simulations were finished last time MDiG was run using this model definition file, allowing it to resume where it left off).
 
 ### Regions
-Indicates a list of regions to carry out simulations on. Each region entry must be inside the `<region> ... </region>` element, and has the format:
+Indicates a list of regions to carry out simulations on. Each region entry must be inside the `<region> ... </region>` element, and has the following format:
+
     <region id="a" name="test">
       <resolution>150&</resolution>
       <extents north="6609068" south="6354012" west="2568074" east="2829814">
@@ -37,6 +38,7 @@ Indicates a list of regions to carry out simulations on. Each region entry must 
 
 For a model to run successfully, at least one `region` must be present inside the `regions` element.
 
-The `<id>` tag of a `<region>` stanza is used for completed simulations to refer to, the `<name>` parameter loads a predefined (and existing) GRASS region with the given name. In GRASS this is equivalent to the command `g.region region=test'. Any sub elements will override the parameters of this loaded region, however. That is, to just instruct MDiG to use a GRASS named region, just use `<region id="a" name="test"></region>`.
-Available sub elements offer the possibility to redefine region resolution and extents, as well as to choose a default background map. In detail, `<resolution>` indicates the raster resolution for simulation, as in `g.region res=150`. The `<extents>` parameter indicates the boundaries of the simulation region.A background map can be indicated with the `<background>` tag, specifiyng what should be displayed first when updating the map display. This is a "map".
+The `<id>` tag of a `<region>` stanza is used for completed simulations to refer to, the `<name>` parameter loads a predefined (and existing) GRASS region with the given name. In GRASS this is equivalent to the command `g.region region=test`. Any sub-elements will override the parameters of this loaded region, however. That is, to just instruct MDiG to use a GRASS named region, just use `<region id="a" name="test"></region>`.
+
+Available sub-elements offer the possibility to redefine region resolution and extents, as well as to choose a default background map. In detail, `<resolution>` indicates the raster resolution for simulation, as in `g.region res=150`. The `<extents>` parameter indicates the boundaries of the simulation region. A background map can be indicated with the `<background>` tag, specifiyng what should be displayed first when updating the map display. This is a "map" type object.
 
