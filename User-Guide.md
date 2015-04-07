@@ -62,4 +62,4 @@ After you have run the simulation, you probably want to analyse the results. Her
 
 A configuration file is created at `.mdig/mdig.conf` by default if it doesn't exist. MDiG will create the `.mdig` directory if it doesn't already exist.
 
-MDiG uses [http://www.voidspace.org.uk/python/configobj.html ConfigObj] for config file management, and so follows the format [http://www.voidspace.org.uk/python/configobj.html#the-config-file-format specified here]. The specific options and their default values are discussed at [[mdig.conf]].
+MDiG uses [ConfigObj](http://www.voidspace.org.uk/python/configobj.html) for config file management, and so follows the format [http://www.voidspace.org.uk/python/configobj.html#the-config-file-format specified here]. The specific options and their default values are discussed at [[mdig.conf]].
