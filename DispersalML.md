@@ -66,3 +66,24 @@ The `period` element (and its sub-elements)  handle the simulation time frame. H
 The total range for phenology events to occur in is `[1 .. (<numberOfTimeIntervals> * <step>)]`.
 
 The default values for `<step>`, `<timeUnit>`, `<numberOfTimeIntervals>` and `<timeIntervalUnit>` are shown in the example above.
+
+### the `output` element
+
+    <output>
+      <raster>
+        <interval> 1 </interval>
+        <lifestage> all </lifestage>
+      </raster>
+      <png>
+        <interval> 1& </interval>
+        <showTime> true </showTime>
+        <showGrid size="500"> false </showGrid>
+      </png>
+    </output>
+
+The `outout` element indicates what direct output (e.g. the population distribution maps) of the simulation/model should be saved and when. The `<raster>` sub-element allows to permanently save raster maps that are generated  at given `interval`s and for selected `lifestage`s. Such maps are then referenced in the completed instances of the simulation (e.g. for later access in analysis). In detail, the `<interval>`sub-element indicates how many maps should be *skipped* (`1` indicates none). Note that if the time step for the simulation is greater than 1 then the interval is *NOT* the difference between successive time values, but the number of steps. 
+
+The `<lifestage>`sub-element refers tp the `id` of the lifestage to save the distribution of.
+
+The `<png>` sub-element allows for bitmap graphics to be output while the simulation is being performed. This has the same format as `<raster>` above, but the PNG image can can also be overlaid with a grid (`<showGrid>`), with resolution `<size>` (in map units of course), and the simulation time can be displayed (`<showTime>`).
+
