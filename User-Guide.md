@@ -142,23 +142,21 @@ If it is defined, then <area> specifies a list of the following elements:
 * `<mapcalc>`, a Map Algebra expression; or
 * `<mfilter>`, a command that is used to determine the mask (this uses the same format as the dispersal <event> elements, an example is [http://fruitionnz.com/mdig/index.php?title=R.mdig.outliers r.mdig.outliers]).
 
-Each of these is combined to give their intersection by default, or you can change the '''combine''' attribute of the <area> element to "or" if you want the list of maps to be combined to give their spatial union.
+Each of these is combined to give their intersection by default, or you can change the `combine` attribute of the `<area>` element to `or` if you want the list of maps to be combined to give their spatial union.
 
 For example:
 
-<source lang="xml">
-<t>
-  <area ls="lifestage_id" combine="and">
-    <map>manuwatu_mask</map>
-    <m_filter name="r.mdig.get_outliers"></m_filter>
-  </area>
-  ...
-</t>
-</source>
+    <t>
+      <area ls="lifestage_id" combine="and">
+        <map>manuwatu_mask</map>
+        <m_filter name="r.mdig.get_outliers"></m_filter>
+      </area>
+      ...
+    </t>
 
-This treatment area definition would take the map "manuwatu_mask" (presumably a mask to limit management to the the Manuwatu region in New Zealand), and then find the intersection that with the outliers of the population distribution. In other words, the outliers within the Manuwatu region are affected by this treatment. If the combine attribute were set to "or", then the english translation would be "treat all outliers and all of the Manuwatu region".
+This treatment area definition would take the map  `manuwatu_mask` (presumably a mask to limit management to the the Manuwatu region in New Zealand), and then find the intersection that with the outliers of the population distribution. In other words, the outliers within the Manuwatu region are affected by this treatment. If the combine attribute were set to `or`, then the english translation would be "treat all outliers and all of the Manuwatu region".
 
-'''Note:''' Actions that have global or static regional areas will be computationally faster, as the treatment areas will not need to be recalculated at each time-step.
+_Note:_ Actions that have global or static regional areas will be computationally faster, as the treatment areas will not need to be recalculated at each time-step.
 
 The <mapcalc> area definition is slightly different to those allowed elsewhere.  It allows the use of POP_MAP and START_MAP terms.  These will be replaced with the last population distribution for a lifestage, and the very first population distribution for the lifestage, respectively.
 
