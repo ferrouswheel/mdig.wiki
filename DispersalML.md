@@ -164,3 +164,26 @@ For example, the `event` stanza above corresponds to these two GRASS commands (t
     r.dispersal.neighbour input=a output=b shape=186 radius=3000 -b
     r.dispersal.neighbour input=a output=b shape=186 radius=2000 -b
 
+### Analyses
+
+<pre>
+ &lt;analyses&gt;
+ 	&lt;analysis name="r.stats"&gt;
+ 		&lt;param name="input"&gt;
+ 			&lt;previousMap/&gt;
+ 		&lt;/param&gt;
+ 		&lt;flag name="c"/&gt;
+ 		&lt;flag name="n"/&gt;
+ 		&lt;output&gt;
+ 			&lt;file generate="true" ext=".dat" append="true" date="true"/&gt;
+ 		&lt;/output&gt;
+ 	&lt;/analysis&gt;
+ &lt;/analyses&gt;
+</pre>
+
+Analyses can also be specified within the model, as well as being run later. Their format is similar to that of events, but also indicate an <span>'''output'''</span> tag that tells MDiG what to do with the output of the analysis. Sub nodes of <span>'''param'''</span> elements can also be <span>'''currentMap'''</span>, <span>'''previousMap'''</span>, and <span>'''initialMap'''</span> instead of <span>'''value'''</span> so that what that what the analysis examines can be specified (some analysis requires more than a single map - such trying to calculate the distance from initial points of a invasion to the current distribution).<br /><br />The <span>'''output'''</span> tag is has a sub node <span>'''file'''</span>, the optional text of which is the filename, and this has the parameters:<br />
+
+* generate - if true, it generates a filename, the text of the <span>'''file'''</span> tag is used as a prefix is it exists.
+* append - if true will append onto the end of the file (default: false)
+* ext - specify the extension of the file created.
+* date - append the interval/timestep to the file created before appending the output of the analysis command.
