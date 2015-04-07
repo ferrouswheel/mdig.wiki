@@ -93,16 +93,14 @@ The `<lifestages> ... </lifestages>` section contains the definition of all the 
 
 #### The `transition` sub-element
 
-Population-based simulations with different lifestages can apply a matrix-based population model using this feature.  The [[transition files]] specified within the transition tags contain all of the detail pertaining to the transition matrix, including implementing stochasticity and using different matrices across the landscape.
+Population-based simulations with different lifestages can apply a matrix-based population model using this feature.  The `transition files` parameter specified within the `transition` tags contains all of the detail pertaining to the transition matrix, including implementing stochasticity and using different matrices across the landscape.
 
-<pre>
-     &lt;transition&gt;
-         &lt;popMod file="stochasticMatrix_A.xml"/&gt;
-         &lt;popMod file="stochasticMatrix_B.xml"/&gt;
-         &lt;popMod file="stochasticMatrix_C.xml"/&gt;
-     &lt;/transition&gt;
-</pre>
+    <transition>
+      <popMod file="stochasticMatrix_A.xml"/>
+      <popMod file="stochasticMatrix_B.xml"/>
+      <popMod file="stochasticMatrix_C.xml"/>
+    </transition>
 
-=== Lifestage ===
+#### The `lifestage` sub-element
 
-Each lifestage is specified by &lt;lifestage name="all" populationBased="false"&gt;. The <span>''name''</span> is for referral in maps, <span>''populationBased''</span> indicates whether this lifestage is based on presence and absences or population density. Each lifestage has the following sub-elements:<br />
+Each lifestage is specified by `<lifestage name="all" populationBased="false">`. The <span>''name''</span> is for referral in maps, <span>''populationBased''</span> indicates whether this lifestage is based on presence and absences or population density. Each lifestage has the following sub-elements:<br />
