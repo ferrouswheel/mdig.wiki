@@ -63,3 +63,32 @@ After you have run the simulation, you probably want to analyse the results. Her
 A configuration file is created at `.mdig/mdig.conf` by default if it doesn't exist. MDiG will create the `.mdig` directory if it doesn't already exist.
 
 MDiG uses [ConfigObj](http://www.voidspace.org.uk/python/configobj.html) for config file management, and so follows the format [specified here](http://www.voidspace.org.uk/python/configobj.html#the-config-file-format). The specific options and their default values are discussed at [[mdig.conf]].
+
+## Modules
+
+Dispersal models are composed of a series of modules which temporally advance the population distribution map in some way. There are [[List of MDiG modules|modules that come with MDiG]] but modules can also be composed from GRASS GIS commands.
+
+## Management
+
+This section covers simulating management strategies in MDiG. These are additional instances of the dispersal model which are altered according to a set of treatments. These treatments can be global or restricted to a certain region. Treatments impact the spread of population distribution either by adding an additional event to a lifestage, or by modifying a variable that has previously been specified in the event loop.
+
+### Model format
+
+Create a `<management>` tag between `<lifestages>` and before `<instances>` or the closing tag `</model>`. The rough layout is:
+
+    <management>
+      <strategy name="outliers_mw" region="mdig_region_id">
+        <description>Control outliers in Manuwatu</description>
+        <delay>1</delay> <!--optional-->
+        <treatments>
+          <t>treatment action... see below</t>
+          <t>...</t>
+          ...
+        </treatments>
+      </strategy>
+      <strategy>...</strategy>
+    </management>
+
+Each `<strategy>` element is a separate management strategy to try. All dispersal instances will be run without management first, and then with all defined strategies. You can think of management strategies as another variable from which dispersal instance permutations are created (indeed, this is the way it's implemented in the code). As a result of this, it's worth realising that adding various strategies is going to create a potentially large number of dispersal instances if you are also doing sensitivity analysis of variables. The author suggests you do sensitivity analysis as a separate model, and then run management strategies with the mean expected value for variables.
+
+Note that `region="mdig_region_id"` refers to the region `id` specified earlier in the model (see [[User Guide#Region]]), it doesn't specify the region where the ManagementStrategy is applied (for that aspect see [[User Guide#Treatment Area]]).
