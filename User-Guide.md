@@ -158,51 +158,48 @@ This treatment area definition would take the map  `manuwatu_mask` (presumably a
 
 _Note:_ Actions that have global or static regional areas will be computationally faster, as the treatment areas will not need to be recalculated at each time-step.
 
-The <mapcalc> area definition is slightly different to those allowed elsewhere.  It allows the use of POP_MAP and START_MAP terms.  These will be replaced with the last population distribution for a lifestage, and the very first population distribution for the lifestage, respectively.
+The `<mapcalc>` area definition is slightly different to those allowed elsewhere.  It allows the use of `POP_MAP` and `START_MAP` terms.  These will be replaced with the last population distribution for a lifestage, and the very first population distribution for the lifestage, respectively.
 
-==== Examples ====
+#### Examples
 
 For example, if you wanted to reduce long distance dispersal in a certain area MDiG would:
 
-# Get the mask/map that specifies the area. If the area is dynamic then MDiG will regenerate it (e.g. finding outliers, or the boundary areas around core populations), otherwise it will use a cache (e.g. if using administrative boundaries such as regional councils).
-# Create an input map for the parameter in question (for long distance dispersal this would be the freq parameter for r.mdig.kernel), where:
-## values of 1 in the area map are replaced by the treatment value of the parameter
-## and otherwise they have the parameter value specified in the main code.
+* Get the mask/map that specifies the area. If the area is dynamic then MDiG will regenerate it (e.g. finding outliers, or the boundary areas around core populations), otherwise it will use a cache (e.g. if using administrative boundaries such as regional councils).
+* Create an input map for the parameter in question (for long distance dispersal this would be the freq parameter for `r.mdig.kernel`), where:
+    * values of 1 in the area map are replaced by the treatment value of the parameter
+    * and otherwise they have the parameter value specified in the main code.
 
-You can also specify multiple treatments. Each one must be enclosed in <t>..</t> tags.
+You can also specify multiple treatments. Each one must be enclosed in `<t>..</t>` tags.
 
 The above example, with separate treatments for outliers and certain areas (e.g. high value sites) are shown in the xml description below:
 
-<source lang="xml">
-<strategy name="test_dyn_area" region="a">
-  <description>reduce long distance dispersal</description>
-  <treatments>
-    <t>
-      <area ls="all">
-        <mfilter name="r.mdig.outliers"></mfilter>
-      </area>
-      <event ls="all" name="r.mdig.survival">
-        <param name="survival">
-          <value>0</value>
-        </param>
-      </event>
-    </t>
-    <t>
-      <area ls="all">
-        <map>high_value_sites</map>
-      </area>
-      <affectVariable var="freq">
-        <ratio>0.2</ratio> <!-- reduce to 20% of the current frequency -->
-      </affectVariable>
-    </t>
-  </treatments>
-</strategy>
-</source>
+    <strategy name="test_dyn_area" region="a">
+      <description>reduce long distance dispersal</description>
+      <treatments>
+        <t>
+          <area ls="all">
+            <mfilter name="r.mdig.outliers"></mfilter>
+          </area>
+          <event ls="all" name="r.mdig.survival">
+            <param name="survival">
+              <value>0</value>
+            </param>
+          </event>
+        </t>
+        <t>
+          <area ls="all">
+            <map>high_value_sites</map>
+          </area>
+          <affectVariable var="freq">
+            <ratio>0.2</ratio> <!-- reduce to 20% of the current frequency -->
+          </affectVariable>
+        </t>
+      </treatments>
+    </strategy>
 
 More examples for these types of impacts?
-# Decrease persistence
-# Decrease establishment (this will require distinguishing new from existing populations, or juvenile from adult populations... i.e. some way of distinguishing from the simulation of persistence).
-# Decrease/prevent local spread
-# Decrease/prevent long distance dispersal
-
+* Decrease persistence
+* Decrease establishment (this will require distinguishing new from existing populations, or juvenile from adult populations... i.e. some way of distinguishing from the simulation of persistence).
+* Decrease/prevent local spread
+* Decrease/prevent long distance dispersal
 
