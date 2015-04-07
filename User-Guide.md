@@ -131,9 +131,9 @@ In order to work out what parameter is being modified, it has to be specified as
 
 There are several different scopes for the area impacted by treatment:
 
-# Global - the entire simulation region has the same treatment applied. I.e. all of New Zealand (if your simulation is across all of New Zealand).
-# Static and regional - pre-set areas of the simulation region consistently have the same treatment applied. E.g. high value areas or conservancies.
-# Dynamic and regional - dynamically-defined area of the simulation region has a treatment applied. E.g. attempting to control outlier populations involves defining outlying populations, which can change each timestep.
+* Global - the entire simulation region has the same treatment applied. I.e. all of New Zealand (if your simulation is across all of New Zealand).
+* Static and regional - pre-set areas of the simulation region consistently have the same treatment applied. E.g. high value areas or conservancies.
+* Dynamic and regional - dynamically-defined area of the simulation region has a treatment applied. E.g. attempting to control outlier populations involves defining outlying populations, which can change each timestep.
 
 If `<area>` isn't specified, the management is applied globally.
 
