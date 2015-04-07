@@ -159,4 +159,8 @@ Another option for events is the `flag` tag which contains  parameters to  comma
 
 Additionally, `event` commands can also receive an `input=` and an `output=` option that process the map specified by `input` and return a map with the name specified by `output`.
 
-For example, the above event corresponds to the two commands:<br /><br />r.dispersal.neighbour input=a output=b shape=186 radius=3000 -b<br />r.dispersal.neighbour input=a output=b shape=186 radius=2000 -b<br />
+For example, the `event` stanza above corresponds to these two GRASS commands:
+
+    r.dispersal.neighbour input=a output=b shape=186 radius=3000 -b
+    r.dispersal.neighbour input=a output=b shape=186 radius=2000 -b
+
