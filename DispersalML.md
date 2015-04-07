@@ -75,7 +75,7 @@ The default values for `<step>`, `<timeUnit>`, `<numberOfTimeIntervals>` and `<t
         <lifestage> all </lifestage>
       </raster>
       <png>
-        <interval> 1& </interval>
+        <interval> 1 </interval>
         <showTime> true </showTime>
         <showGrid size="500"> false </showGrid>
       </png>
