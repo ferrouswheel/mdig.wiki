@@ -1,6 +1,6 @@
 ''Note'': a [[Installation on Linux (the fast way)| "fast install"]], based on <tt>grass-dev</tt> is possibile on Ubuntu 13.10 and above, this avoids to download and compile GRASS.
 
-'' Note: this version of instructions possibly needs to be updated. Be aware that MDiG presently runs under GRASS 6.5.x series, that has been superseded by GRASS 7. If you manage to follow the instructions for creating an MDiG distribution please let me know how it went, posting on [https://groups.google.com/forum/#!forum/mdig-user mailing list], or even better update the instructions for others ;-)  ''
+'' Note: this version of instructions possibly needs to be updated. Be aware that MDiG presently runs under GRASS 6.5.x series, that has been superseded by GRASS 7. If you manage to follow the instructions for creating an MDiG distribution please let me know how it went, posting on the [https://groups.google.com/forum/#!forum/mdig-user mailing list], or even better update the instructions for others ;-)  ''
 
 == Download sources ==
 
