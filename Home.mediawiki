@@ -30,7 +30,6 @@ If you are a researcher interested in using MDiG, then feel free to [mailto:joel
 
 == Documentation ==
 <span style="color:ff0000">Important</span>: these wiki pages are subject to a major revision/update.
-  
 * <font color=red>Important</font>: [[Upgrading]]
 <!-- * Install guides: -->
 <!-- ** [[Installation on Linux]]-->
