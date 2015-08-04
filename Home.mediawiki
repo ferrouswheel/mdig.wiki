@@ -29,7 +29,7 @@ You'll need to install the requirements mentioned in the README file yourself, a
 If you are a researcher interested in using MDiG, then feel free to [mailto:joel@fruitionnz.com contact me] or send a message to the [https://groups.google.com/forum/#!forum/mdig-user mailing list]. Depending on what you need I may be able to assist you, or you could sponsor development for particular features. Note, any development I do, sponsored or otherwise, will be released publicly and open-source.
 
 == Documentation ==
-<span style="color: red">Important</span>: these wiki pages are subject to a major revision/update.
+<span style="color:#FF000000">Important</span>: these wiki pages are subject to a major revision/update.
   
 * <font color=red>Important</font>: [[Upgrading]]
 <!-- * Install guides: -->
