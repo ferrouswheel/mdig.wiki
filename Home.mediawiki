@@ -15,7 +15,7 @@ MDiG has been used in a variety of [[Publications|published applications]] and w
 * If you want to be able to generate animated gifs, you'll need the convert utility that is provided as part of [http://www.imagemagick.org/script/binary-releases.php#windows ImageMagick].
 -->
 
-'''For Ubuntu/Linux''' see <!-- - Use git to get this repository.
+'''For Ubuntu/Linux''' see [[Installation-on-Linux|Installation on Linux]] or [[Installation-on-Linux-(the-fast-way)|Installation on Linux (the fast way)]] <!-- - Use git to get this repository.
 
 > git clone git@github.com:ferrouswheel/mdig.git
 
