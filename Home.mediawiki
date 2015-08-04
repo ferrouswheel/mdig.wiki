@@ -8,11 +8,14 @@ MDiG has been used in a variety of [[Publications|published applications]] and w
 
 == Get MDiG ==
 
-'''For Windows''' <!-- you can download this installer which bundles GRASS 6.4 with MDiG: [http://fruitionnz.com/dist/MDiG-0.3.2-GRASS-6.4.SVN-1-Setup.exe MDiG 0.3.2 Windows installer].
+'''For Windows''' see 
+
+<!-- you can download this installer which bundles GRASS 6.4 with MDiG: [http://fruitionnz.com/dist/MDiG-0.3.2-GRASS-6.4.SVN-1-Setup.exe MDiG 0.3.2 Windows installer].
 * If you are not running Windows 7, you may need this update from Microsoft: [http://www.microsoft.com/downloads/en/details.aspx?familyid=9b2da534-3e03-4391-8a4d-074b9f2bc1bf&displaylang=en vcredist_x86.exe].
 * If you want to be able to generate animated gifs, you'll need the convert utility that is provided as part of [http://www.imagemagick.org/script/binary-releases.php#windows ImageMagick].
 -->
-'''For Ubuntu/Linux''' <!-- - Use git to get this repository.
+
+'''For Ubuntu/Linux''' see <!-- - Use git to get this repository.
 
 > git clone git@github.com:ferrouswheel/mdig.git
 
@@ -22,6 +25,8 @@ you can also get the repository using [https://subversion.apache.org/]
 
 You'll need to install the requirements mentioned in the README file yourself, and then compile the dispersal modules as mentioned in grass-modules/README. More details [[Installation on Linux|available here]]
 -->
+
+
 If you are a researcher interested in using MDiG, then feel free to [mailto:joel@fruitionnz.com contact me] or send a message to the [https://groups.google.com/forum/#!forum/mdig-user mailing list]. Depending on what you need I may be able to assist you, or you could sponsor development for particular features. Note, any development I do, sponsored or otherwise, will be released publicly and open-source.
 
 == Documentation ==
