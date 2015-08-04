@@ -21,8 +21,8 @@ Install grass-dev (so we have both [http://grass.osgeo.org GRASS GIS] and its so
  sudo aptitude install qgis
 
 == Get MDiG ==
-The official repository is now on [http://github.com/ferrouswheel/mdig github]. 
-Create a local working copy following the instructions on [https://github.com/ferrouswheel/mdig/wiki#wiki-get-mdig this page].
+The official repository is now here on [http://github.com/ferrouswheel/mdig github]. 
+Create a local working copy following the instructions on [https://github.com/ferrouswheel/mdig|this page].
 
 === Compilation and Installation ===
 MDig needs to be compiled against some pieces of GRASS GIS source. Having installed <tt>grass-dev</tt> this step becomes really simple: actually, you don't need to compile GRASS!
