@@ -8,7 +8,7 @@ MDiG has been used in a variety of [[Publications|published applications]] and w
 
 == Get MDiG ==
 
-'''For Windows''' see [[here|Installation on Windows]] (page may be outdated).
+'''For Windows''' see [[Installation-on-Windows|Installation on Windows]] (page may be outdated).
 
 <!-- you can download this installer which bundles GRASS 6.4 with MDiG: [http://fruitionnz.com/dist/MDiG-0.3.2-GRASS-6.4.SVN-1-Setup.exe MDiG 0.3.2 Windows installer].
 * If you are not running Windows 7, you may need this update from Microsoft: [http://www.microsoft.com/downloads/en/details.aspx?familyid=9b2da534-3e03-4391-8a4d-074b9f2bc1bf&displaylang=en vcredist_x86.exe].
