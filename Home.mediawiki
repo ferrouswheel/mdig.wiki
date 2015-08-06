@@ -2,6 +2,8 @@ __NOTOC__
 
 '''Modular Dispersal in GIS''' (or '''MDiG''') is a framework for modelling the spread of a species' population distribution through time. The software is built upon the powerful open-source GIS platform [http://grass.osgeo.org GRASS] and provides a simulation manager that can automate analysis across replicates and occupancy maps.
 
+To start with, have a look at the relevant pages describing the installation procedure, test your install, then read up the [[User Guide]].
+
 MDiG has been used in a variety of [[Publications|published applications]] and was developed as result of Joel Pitt's [http://researcharchive.lincoln.ac.nz/dspace/bitstream/10182/912/3/Pitt_PhD.pdf PhD thesis] on modelling invasive species spread over heterogeneous environments.
 
 [[About MDiG|More about MDiG...]]
